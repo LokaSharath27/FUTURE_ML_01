@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Sales Intelligence Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-box">
+                <div class="logo-icon">Q</div>
+                <h2>Quantum<span>Analytics</span></h2>
+            </div>
+            <nav>
+                <div class="nav-item active">📊 Executive Dashboard</div>
+                <div class="nav-item">📈 Demand Forecasts</div>
+                <div class="nav-item">🌍 Regional Analysis</div>
+                <div class="nav-item">⚙️ Model Settings</div>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Status: <span class="status-live">Live</span></p>
+                <p id="last-update"></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="main-header">
+                <div class="title-group">
+                    <h1>Sales Intelligence Report</h1>
+                    <p>Advanced AI-driven insights and demand projections</p>
+                </div>
+                <div class="user-profile">
+                    <span class="bell-icon">🔔</span>
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <!-- Global Scorecards -->
+            <section class="scorecards">
+                <div class="score-card">
+                    <span class="label">Total Historical Revenue</span>
+                    <h3 id="total-revenue">$0</h3>
+                    <span class="trend positive">↑ 12% vs last year</span>
+                </div>
+                <div class="score-card">
+                    <span class="label">Projected 30D Revenue</span>
+                    <h3 id="projected-revenue">$0</h3>
+                    <span class="trend neutral">Stable Outlook</span>
+                </div>
+                <div class="score-card">
+                    <span class="label">AI Model Confidence</span>
+                    <h3 id="model-confidence">0%</h3>
+                    <span class="trend positive">Optimized</span>
+                </div>
+            </section>
+
+            <!-- Grid Layout for Multiple Charts -->
+            <div class="dashboard-grid">
+                <!-- 1. Demand Forecast -->
+                <div class="chart-card wide">
+                    <div class="card-header">
+                        <div>
+                            <h4>Demand Projection Pipeline</h4>
+                            <p>Machine learning projection of sales volume for the next 30 days.</p>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Analysis:</strong> The <span style="color: #6366f1;">indigo line</span> shows actual
+                        historical revenue trends. The <span style="color: #10b981;">dashed green line</span> represents
+                        the AI's predicted sales trajectory for the upcoming month, accounting for seasonal patterns and
+                        recent growth.
+                    </div>
+                </div>
+
+                <!-- 2. Revenue by Region -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div>
+                            <h4>Market Share by Region</h4>
+                            <p>Global revenue distribution across top 5 performing countries.</p>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="countryChart"></canvas>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Breakdown:</strong> This chart illustrates the revenue contribution of each
+                        top-performing region. Larger segments indicate key markets that currently drive the majority of
+                        global sales.
+                    </div>
+                </div>
+
+                <!-- 3. Operational Efficiency (DOW) -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div>
+                            <h4>Optimal Operational Days</h4>
+                            <p>Revenue concentration by day of the week.</p>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="dowChart"></canvas>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Pattern Recognition:</strong> This bar graph highlights the most profitable days of the
+                        week. Taller bars suggest peak activity periods where staffing and resource allocation should be
+                        maximized.
+                    </div>
+                </div>
+
+                <!-- 4. Monthly Seasonality -->
+                <div class="chart-card wide">
+                    <div class="card-header">
+                        <div>
+                            <h4>Annual Seasonality Cycle</h4>
+                            <p>Consolidated monthly revenue trends across the entire dataset.</p>
+                        </div>
+                    </div>
+                    <div class="chart-box" style="height: 300px;">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Seasonal Trends:</strong> This area chart emphasizes the cumulative volume fluctuations
+                        throughout the year. Peaks identify high-demand months, guiding inventory planning and
+                        procurement cycles.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
